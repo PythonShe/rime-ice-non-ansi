@@ -3,7 +3,7 @@
 
 
 # 要比共享目录的同名文件的 config_version 大才可以生效
-config_version: '2026-02-06'
+config_version: '2026-03-16'
 
 
 # 方案列表
@@ -45,6 +45,7 @@ switcher:
     - traditionalization
     - emoji
     - full_shape
+    - qwertz_layout
     - search_single_char
   fold_options: true            # 呼出时是否折叠，多方案时建议折叠 true ，一个方案建议展开 false
   abbreviate_options: true      # 折叠时是否缩写选项
@@ -246,6 +247,8 @@ key_binder:
     - { when: always, toggle: ascii_punct, accept: Control+Shift+numbersign }     # 切换中英标点
     - { when: always, toggle: traditionalization, accept: Control+Shift+4 }       # 切换简繁
     - { when: always, toggle: traditionalization, accept: Control+Shift+dollar }  # 切换简繁
+    - { when: always, toggle: qwertz_layout, accept: Control+Shift+6 }             # 切换 qwertz 键位
+    - { when: always, toggle: qwertz_layout, accept: Control+Shift+asciicircum }  # 切换 qwertz 键位
     # - { when: always, toggle: full_shape, accept: Control+Shift+5 }             # 切换全半角
     # - { when: always, toggle: full_shape, accept: Control+Shift+percent }       # 切换全半角
 

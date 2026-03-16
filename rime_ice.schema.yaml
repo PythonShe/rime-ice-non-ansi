@@ -6,7 +6,7 @@
 schema:
   schema_id: rime_ice
   name: 雾凇拼音
-  version: "2026-03-08"
+  version: "2026-03-16"
   author:
     - Dvel
   description: |
@@ -33,6 +33,9 @@ switches:
     reset: 1
   - name: full_shape
     states: [ 半角, 全角 ]
+  - name: qwertz_layout
+    states: [ qwerty, qwertz ]
+    abbrev: [ Y, Z ]
   - name: search_single_char  # search.lua 的功能开关，辅码查词时是否单字优先
     states: [正常, 单字]
     abbrev: [词, 单]
@@ -45,6 +48,7 @@ engine:
     - ascii_composer
     - recognizer
     - key_binder
+    - lua_processor@*qwertz_layout     # qwertz 键位兼容
     - speller
     - punctuator
     - selector

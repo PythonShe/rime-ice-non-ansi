@@ -9,7 +9,7 @@
 schema:
   schema_id: melt_eng
   name: Easy English Nano
-  version: "2026-01-30"
+  version: "2026-03-16"
   author:
     - Patrick <ipatrickmac@gmail.com>
     - tumuyan <tumuyan@21cn.com>
@@ -19,11 +19,15 @@ switches:
   - name: ascii_mode
     reset: 0
     states: [ASCII-OFF, ASCII-ON]
+  - name: qwertz_layout
+    states: [ qwerty, qwertz ]
+    abbrev: [ Y, Z ]
 
 engine:
   processors:
     - ascii_composer
     - key_binder
+    - lua_processor@*qwertz_layout  # qwertz 键位兼容
     - speller
     - recognizer
     #關閉標點符號轉換（對應symbols.yaml）    - punctuator

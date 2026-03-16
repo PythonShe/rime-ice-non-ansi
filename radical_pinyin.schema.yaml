@@ -4,7 +4,7 @@
 schema:
   schema_id: radical_pinyin
   name: "部件拆字 | 全拼双拼"
-  version: "3.0.0"
+  version: "3.0.0.1"
   author: Mirtle
   description: |
     用拼音按顺序打出偏旁部件，组合出汉字
@@ -12,9 +12,14 @@ schema:
     注音、校对、方案：Mirtle
     仓库：https://github.com/mirtlecn/rime_radical_pinyin
 
+switches:
+  - name: qwertz_layout
+    states: [ QWERTY, QWERTZ ]
+
 engine:
   processors:
     - key_binder
+    - lua_processor@*qwertz_layout  # qwertz 键位兼容
     - speller
     - selector
     - navigator
